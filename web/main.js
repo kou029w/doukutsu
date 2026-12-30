@@ -1,7 +1,7 @@
 import "./style.css";
-import { connectController } from "./controller.js";
-import { initEngine, startEngine } from "./engine.js";
-import { loadGameData } from "./game-data.js";
+import { connectController } from "./lib/controller.js";
+import { initEngine, startEngine } from "./lib/engine.js";
+import { loadGameData } from "./lib/game-data.js";
 import { japanese } from "./i18n.js";
 
 const status = document.getElementById("status");

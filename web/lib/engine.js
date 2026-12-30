@@ -2,8 +2,8 @@ import init, {
   pull_audio_samples,
   register_data_file,
   start_doukutsu,
-} from "../build/work/pkg/doukutsu_rs.js";
-import wasmUrl from "../build/work/pkg/doukutsu_rs_bg.wasm";
+} from "../../build/work/pkg/doukutsu_rs.js";
+import wasmUrl from "../../build/work/pkg/doukutsu_rs_bg.wasm";
 
 export const initEngine = () => init({ module_or_path: wasmUrl });
 

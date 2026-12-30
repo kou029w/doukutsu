@@ -5,8 +5,8 @@ rust = { version = "1.100.1", profile = "minimal", targets = "wasm32-unknown-unk
 
 [tasks.build]
 description = "エンジンとページをビルドし、dist/に出力する"
-run = ["build/build.sh", "esbuild --bundle --format=esm --loader:.html=copy --loader:.wasm=file --loader:.zip=file --outdir=dist web/index.html web/about.html web/main.js web/i18n.js", "cp build/LICENSE-doukutsu-rs.txt dist/"]
+run = ["build/build.sh", "esbuild --bundle --format=esm --loader:.html=copy --loader:.wasm=file --loader:.zip=file --loader:.txt=copy --entry-names='[name]' --outdir=dist web/*.html web/*.js build/*.txt"]
 
 [tasks.start]
 description = "開発サーバーを起動する(先にbuildが必要)"
-run = "esbuild --bundle --format=esm --loader:.html=copy --loader:.wasm=file --loader:.zip=file --outdir=dist --servedir=dist web/index.html web/about.html web/main.js web/i18n.js"
+run = "esbuild --bundle --format=esm --loader:.html=copy --loader:.wasm=file --loader:.zip=file --loader:.txt=copy --entry-names='[name]' --outdir=dist --servedir=dist web/*.html web/*.js build/*.txt"

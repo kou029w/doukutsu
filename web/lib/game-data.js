@@ -1,4 +1,4 @@
-import zipUrl from "../build/work/dou_1006.zip";
+import zipUrl from "../../build/work/dou_1006.zip";
 import { readZip } from "./zip.js";
 
 /** エンジンに渡すファイルを、dataフォルダーからの相対パスと中身の組で返す。 */
