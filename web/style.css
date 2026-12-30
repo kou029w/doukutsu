@@ -104,6 +104,7 @@ body {
     background: #223;
     color: #eee;
     font: 13px system-ui, sans-serif;
+    white-space: nowrap;
 
     /* 斜めは入力だけ受け付ける */
     &:empty {
