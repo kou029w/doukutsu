@@ -1,0 +1,37 @@
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+#game-container {
+  position: fixed;
+  inset: 0;
+
+  /* エンジンがstyle属性に書く大きさより優先する */
+  canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    outline: none;
+    image-rendering: pixelated;
+  }
+}
+
+#status {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+  color: #eee;
+  font-family: system-ui, sans-serif;
+  text-align: center;
+
+  &:empty {
+    display: none;
+  }
+}
