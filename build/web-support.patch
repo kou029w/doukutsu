@@ -4335,10 +4335,10 @@ index eea41b2..bac50fb 100644
              if ((attributes as u32) & (SDL_GLprofile::SDL_GL_CONTEXT_PROFILE_ES as u32)) != 0 {
 diff --git a/src/framework/backend_web.rs b/src/framework/backend_web.rs
 new file mode 100644
-index 0000000..4a22674
+index 0000000..da645ed
 --- /dev/null
 +++ b/src/framework/backend_web.rs
-@@ -0,0 +1,371 @@
+@@ -0,0 +1,372 @@
 +use std::any::Any;
 +use std::cell::RefCell;
 +use std::ffi::c_void;
@@ -4365,20 +4365,21 @@ index 0000000..4a22674
 +use crate::framework::render::opengl_impl::{GLContextType, GLPlatformFunctions, OpenGLRenderer};
 +use crate::game::{self, Game, LaunchOptions};
 +
-+#[wasm_bindgen]
-+extern "C" {
-+    #[wasm_bindgen(js_namespace = location, js_name = replace)]
-+    fn location_replace(url: &str);
++#[wasm_bindgen(inline_js = r#"
++// 止まったゲームに「戻る」で戻らないよう、履歴を置き換える。ページを離れる確認は出さない。
++export function web_exit(url) {
++  window.onbeforeunload = null;
++  location.replace(url);
 +}
 +
 +// タッチでは指を離すまで新しいタブを開けず、先に開くとキーを離した通知も届かない。押したキーが離れるのを待つ。
-+#[wasm_bindgen(inline_js = r#"
 +export function web_open(url) {
 +  const open = () => window.open(url, "_blank", "noopener");
 +  window.addEventListener("keyup", open, { capture: true, once: true });
 +}
 +"#)]
 +extern "C" {
++    fn web_exit(url: &str);
 +    pub fn web_open(url: &str);
 +}
 +
@@ -4547,10 +4548,10 @@ index 0000000..4a22674
 +                    }
 +                }
 +
-+                // 「辞める」が選ばれた。止まったゲームに「戻る」で戻らないよう、履歴を置き換える。
++                // 「終了」が選ばれた。
 +                if self.ctx.shutdown_requested {
 +                    event_loop.exit();
-+                    location_replace("about.html");
++                    web_exit("about.html");
 +                }
 +            }
 +            _ => (),

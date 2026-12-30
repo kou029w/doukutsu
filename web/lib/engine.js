@@ -11,6 +11,7 @@ export const initEngine = () => init({ module_or_path: wasmUrl });
 export function startEngine(files) {
   for (const [path, bytes] of files) register_data_file("/" + path, bytes);
   start_doukutsu();
+  window.onbeforeunload = (event) => event.preventDefault(); // 誤操作でゲームを閉じない
 
   startAudio();
   // 自動再生の制限で止まっていれば、最初の操作で鳴らす。タッチはpointerupで許可される。

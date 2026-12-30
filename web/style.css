@@ -1,6 +1,7 @@
 :root {
   color-scheme: dark;
   --controller-height: 0px;
+  overscroll-behavior: none; /* 下に引いて再読み込みさせない */
 
   /* 縦向きはゲームの下に置き、横向きは画面に重ねる */
   @media (pointer: coarse) and (orientation: portrait) {
