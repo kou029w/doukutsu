@@ -3213,7 +3213,7 @@ index 7a836a8..0017b6a 100644
  
  pub struct WhimsicalStar {
 diff --git a/src/data/builtin/builtin_data/locale/jp.json b/src/data/builtin/builtin_data/locale/jp.json
-index 874077f..53f6133 100644
+index 874077f..cb95601 100644
 --- a/src/data/builtin/builtin_data/locale/jp.json
 +++ b/src/data/builtin/builtin_data/locale/jp.json
 @@ -17,32 +17,32 @@
@@ -3480,8 +3480,12 @@ index 874077f..53f6133 100644
      }
    },
    "soundtrack": {
-@@ -219,6 +221,6 @@
-     "ridiculon": "リディキュロン"
+@@ -216,9 +218,9 @@
+     "remastered": "リマスター",
+     "new": "新",
+     "famitracks": "ファミトラック",
+-    "ridiculon": "リディキュロン"
++    "ridiculon": "Ridiculon"
    },
    "game": {
 -    "cutscene_skip": "{key} を押し続け、カットシーンをスキップ"
