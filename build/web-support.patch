@@ -4058,7 +4058,7 @@ new file mode 100644
 index 0000000..a237c21
 --- /dev/null
 +++ b/src/framework/backend_web.rs
-@@ -0,0 +1,348 @@
+@@ -0,0 +1,360 @@
 +use std::any::Any;
 +use std::cell::RefCell;
 +use std::ffi::c_void;
@@ -4084,6 +4084,12 @@ index 0000000..a237c21
 +use super::keyboard::ScanCode;
 +use crate::framework::render::opengl_impl::{GLContextType, GLPlatformFunctions, OpenGLRenderer};
 +use crate::game::{self, Game, LaunchOptions};
++
++#[wasm_bindgen]
++extern "C" {
++    #[wasm_bindgen(js_namespace = location, js_name = replace)]
++    fn location_replace(url: &str);
++}
 +
 +#[wasm_bindgen]
 +pub fn register_data_file(path: &str, data: &[u8]) {
@@ -4248,6 +4254,12 @@ index 0000000..a237c21
 +                    if let Err(err) = self.game.draw(&mut self.ctx) {
 +                        log::error!("Draw error: {}", err);
 +                    }
++                }
++
++                // 「辞める」が選ばれた。止まったゲームに「戻る」で戻らないよう、履歴を置き換える。
++                if self.ctx.shutdown_requested {
++                    event_loop.exit();
++                    location_replace("about.html");
 +                }
 +            }
 +            _ => (),
