@@ -13,8 +13,8 @@ export function startEngine(files) {
   start_doukutsu();
 
   startAudio();
-  // 自動再生の制限で止まっていれば、最初の操作で鳴らす。
-  for (const type of ["pointerdown", "keydown"])
+  // 自動再生の制限で止まっていれば、最初の操作で鳴らす。タッチはpointerupで許可される。
+  for (const type of ["pointerdown", "pointerup", "keydown"])
     window.addEventListener(type, startAudio, { capture: true });
 
   const canvas = document.querySelector("#game-container canvas");
@@ -22,6 +22,7 @@ export function startEngine(files) {
   canvas.tabIndex = 0;
   canvas.addEventListener("pointerdown", focus);
   focus();
+  return canvas;
 }
 
 let context, node; // nodeは、再生中に破棄されないよう参照を持っておく
