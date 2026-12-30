@@ -4,6 +4,13 @@ import { initEngine, startEngine } from "./engine.js";
 import { loadGameData } from "./game-data.js";
 
 const status = document.getElementById("status");
+const japanese = navigator.language.startsWith("ja");
+
+if (!japanese) {
+  document.documentElement.lang = "en";
+  for (const element of document.querySelectorAll("[data-en]"))
+    element.textContent = element.dataset.en;
+}
 
 try {
   const [files] = await Promise.all([loadGameData(), initEngine()]);
@@ -12,5 +19,6 @@ try {
   status.textContent = "";
 } catch (error) {
   console.error(error);
-  status.textContent = `起動できませんでした: ${error.message}`;
+  const message = japanese ? "起動できませんでした" : "Failed to start";
+  status.textContent = `${message}: ${error.message}`;
 }

@@ -11,30 +11,30 @@
   <body>
     <!-- エンジンがこのidを探してcanvasを入れる -->
     <main id="game-container"></main>
-    <div id="controller" role="group" aria-label="コントローラー">
+    <div id="controller">
       <div class="menu">
-        <button type="button" tabindex="-1" data-keys="Escape" aria-label="メニュー">MENU</button>
-        <button type="button" tabindex="-1" data-keys="KeyQ" aria-label="持ち物">ITEM</button>
-        <button type="button" tabindex="-1" data-keys="KeyW" aria-label="マップ">MAP</button>
-        <button type="button" tabindex="-1" data-keys="KeyA" aria-label="前の武器">◀ 武器</button>
-        <button type="button" tabindex="-1" data-keys="KeyS" aria-label="次の武器">武器 ▶</button>
+        <button type="button" tabindex="-1" data-keys="Escape">MENU</button>
+        <button type="button" tabindex="-1" data-keys="KeyQ">ITEM</button>
+        <button type="button" tabindex="-1" data-keys="KeyW">MAP</button>
+        <button type="button" tabindex="-1" data-keys="KeyA" data-en="◀ ARMS">◀ 武器</button>
+        <button type="button" tabindex="-1" data-keys="KeyS" data-en="ARMS ▶">武器 ▶</button>
       </div>
       <div class="dpad">
-        <button type="button" tabindex="-1" data-keys="ArrowUp ArrowLeft" aria-label="左上"></button>
-        <button type="button" tabindex="-1" data-keys="ArrowUp" aria-label="上">▲</button>
-        <button type="button" tabindex="-1" data-keys="ArrowUp ArrowRight" aria-label="右上"></button>
-        <button type="button" tabindex="-1" data-keys="ArrowLeft" aria-label="左">◀</button>
+        <button type="button" tabindex="-1" data-keys="ArrowUp ArrowLeft" aria-label="↖"></button>
+        <button type="button" tabindex="-1" data-keys="ArrowUp" aria-label="↑">▲</button>
+        <button type="button" tabindex="-1" data-keys="ArrowUp ArrowRight" aria-label="↗"></button>
+        <button type="button" tabindex="-1" data-keys="ArrowLeft" aria-label="←">◀</button>
         <span></span>
-        <button type="button" tabindex="-1" data-keys="ArrowRight" aria-label="右">▶</button>
-        <button type="button" tabindex="-1" data-keys="ArrowDown ArrowLeft" aria-label="左下"></button>
-        <button type="button" tabindex="-1" data-keys="ArrowDown" aria-label="下">▼</button>
-        <button type="button" tabindex="-1" data-keys="ArrowDown ArrowRight" aria-label="右下"></button>
+        <button type="button" tabindex="-1" data-keys="ArrowRight" aria-label="→">▶</button>
+        <button type="button" tabindex="-1" data-keys="ArrowDown ArrowLeft" aria-label="↙"></button>
+        <button type="button" tabindex="-1" data-keys="ArrowDown" aria-label="↓">▼</button>
+        <button type="button" tabindex="-1" data-keys="ArrowDown ArrowRight" aria-label="↘"></button>
       </div>
       <div class="actions">
-        <button type="button" tabindex="-1" data-keys="KeyX" aria-label="攻撃、戻る">攻撃</button>
-        <button type="button" tabindex="-1" data-keys="KeyZ" aria-label="ジャンプ、決定">ジャンプ</button>
+        <button type="button" tabindex="-1" data-keys="KeyX" data-en="FIRE">攻撃</button>
+        <button type="button" tabindex="-1" data-keys="KeyZ" data-en="JUMP">ジャンプ</button>
       </div>
     </div>
-    <p id="status" role="status">読み込み中</p>
+    <p id="status" role="status" data-en="Loading">読み込み中</p>
   </body>
 </html>

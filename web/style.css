@@ -98,7 +98,7 @@ body {
   button {
     min-width: 44px;
     min-height: 44px;
-    padding: 0 8px;
+    padding: 0 4px;
     border: 1px solid #667;
     border-radius: 8px;
     background: #223;

@@ -4,8 +4,7 @@ import { readZip } from "./zip.js";
 /** エンジンに渡すファイルを、dataフォルダーからの相対パスと中身の組で返す。 */
 export async function loadGameData() {
   const response = await fetch(zipUrl);
-  if (!response.ok)
-    throw new Error(`ゲームデータを取得できません (HTTP ${response.status})`);
+  if (!response.ok) throw new Error(`dou_1006.zip: HTTP ${response.status}`);
 
   const entries = readZip(await response.arrayBuffer()).filter(({ path }) =>
     /^doukutsu\/(data\/|Doukutsu\.exe$)/.test(path),
