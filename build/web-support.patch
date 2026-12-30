@@ -4335,10 +4335,10 @@ index eea41b2..bac50fb 100644
              if ((attributes as u32) & (SDL_GLprofile::SDL_GL_CONTEXT_PROFILE_ES as u32)) != 0 {
 diff --git a/src/framework/backend_web.rs b/src/framework/backend_web.rs
 new file mode 100644
-index 0000000..a237c21
+index 0000000..4a22674
 --- /dev/null
 +++ b/src/framework/backend_web.rs
-@@ -0,0 +1,360 @@
+@@ -0,0 +1,371 @@
 +use std::any::Any;
 +use std::cell::RefCell;
 +use std::ffi::c_void;
@@ -4369,6 +4369,17 @@ index 0000000..a237c21
 +extern "C" {
 +    #[wasm_bindgen(js_namespace = location, js_name = replace)]
 +    fn location_replace(url: &str);
++}
++
++// タッチでは指を離すまで新しいタブを開けず、先に開くとキーを離した通知も届かない。押したキーが離れるのを待つ。
++#[wasm_bindgen(inline_js = r#"
++export function web_open(url) {
++  const open = () => window.open(url, "_blank", "noopener");
++  window.addEventListener("keyup", open, { capture: true, once: true });
++}
++"#)]
++extern "C" {
++    pub fn web_open(url: &str);
 +}
 +
 +#[wasm_bindgen]
@@ -7727,6 +7738,29 @@ index e53b18b..d9af165 100644
                              let s4 =
                                  (*data.get_unchecked(clamp(upos.saturating_sub(1) * cc + c as usize, c as usize, max))
                                      as f32)
+diff --git a/src/util/browser.rs b/src/util/browser.rs
+index 114f49d..519d6e3 100644
+--- a/src/util/browser.rs
++++ b/src/util/browser.rs
+@@ -2,7 +2,7 @@
+ pub use webbrowser::open;
+ 
+ // stub for platforms webbrowser doesn't support, such as Horizon OS
+-#[cfg(not(any(feature = "webbrowser", target_os = "horizon")))]
++#[cfg(not(any(feature = "webbrowser", feature = "backend-web", target_os = "horizon")))]
+ pub fn open(_url: &str) -> std::io::Result<()> {
+     Ok(())
+ }
+@@ -11,3 +11,9 @@ pub fn open(_url: &str) -> std::io::Result<()> {
+ pub fn open(url: &str) -> std::io::Result<()> {
+     crate::framework::backend_horizon::web_open(url)
+ }
++
++#[cfg(feature = "backend-web")]
++pub fn open(url: &str) -> std::io::Result<()> {
++    crate::framework::backend_web::web_open(url);
++    Ok(())
++}
 diff --git a/src/util/rng.rs b/src/util/rng.rs
 index a9f58ef..aa8567a 100644
 --- a/src/util/rng.rs
