@@ -3213,7 +3213,7 @@ index 7a836a8..0017b6a 100644
  
  pub struct WhimsicalStar {
 diff --git a/src/data/builtin/builtin_data/locale/jp.json b/src/data/builtin/builtin_data/locale/jp.json
-index 874077f..cb95601 100644
+index 874077f..a3f4b47 100644
 --- a/src/data/builtin/builtin_data/locale/jp.json
 +++ b/src/data/builtin/builtin_data/locale/jp.json
 @@ -17,32 +17,32 @@
@@ -3454,8 +3454,8 @@ index 874077f..cb95601 100644
          "next_weapon": "次の武器",
 -        "inventory": "在庫",
 -        "map": "マップシステム",
-+        "inventory": "持ち物",
-+        "map": "マップ",
++        "inventory": "もちもの",
++        "map": "マップ表示",
          "skip": "スキップ",
          "strafe": "ストレイフ",
 -        "menu_ok": "メニュー選択／OK",
