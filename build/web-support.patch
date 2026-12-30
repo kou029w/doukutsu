@@ -3212,6 +3212,282 @@ index 7a836a8..0017b6a 100644
  use crate::game::weapon::bullet::{Bullet, BulletManager};
  
  pub struct WhimsicalStar {
+diff --git a/src/data/builtin/builtin_data/locale/jp.json b/src/data/builtin/builtin_data/locale/jp.json
+index 874077f..53f6133 100644
+--- a/src/data/builtin/builtin_data/locale/jp.json
++++ b/src/data/builtin/builtin_data/locale/jp.json
+@@ -17,32 +17,32 @@
+       "options": "オプション",
+       "editor": "レベルエディタ",
+       "jukebox": "ジュークボックス",
+-      "quit": "辞める"
++      "quit": "終了"
+     },
+     "pause_menu": {
+       "resume": "再開",
+       "retry": "リトライ",
+-      "options": "設定",
+-      "title": "メインメニュー",
+-      "title_confirm": "メインメニュー？",
+-      "quit": "辞める",
+-      "quit_confirm": "辞める？",
+-      "add_player2": "プレーヤー2を追加",
+-      "drop_player2": "プレーヤー2を削除"
++      "options": "オプション",
++      "title": "タイトルに戻る",
++      "title_confirm": "タイトルに戻りますか？",
++      "quit": "終了",
++      "quit_confirm": "終了しますか？",
++      "add_player2": "プレイヤー2を追加",
++      "drop_player2": "プレイヤー2を外す"
+     },
+     "save_menu": {
+-      "new": "新しいデータ",
+-      "delete_info": "右矢印キーで削除",
+-      "delete_confirm": "消去？",
+-      "invalid_save": "無効な保存"
++      "new": "新規データ",
++      "delete_info": "右キーで削除",
++      "delete_confirm": "削除しますか？",
++      "invalid_save": "無効なセーブデータ"
+     },
+     "difficulty_menu": {
+-      "title": "難易度選択",
++      "title": "難易度を選択",
+       "easy": "簡単",
+       "normal": "普通",
+       "hard": "難しい",
+       "difficulty_name": "難易度: {difficulty}",
+-      "unknown": "(未知)"
++      "unknown": "(不明)"
+     },
+     "coop_menu": {
+       "title": "プレイヤー数を選択",
+@@ -50,19 +50,19 @@
+       "two": "2人プレイ"
+     },
+     "skin_menu": {
+-      "title": "プレーヤー2の外観を選択します",
+-      "label": "外観:"
++      "title": "プレイヤー2の見た目を選択",
++      "label": "見た目:"
+     },
+     "challenge_menu": {
+       "start": "スタート",
+-      "no_replay": "ノーリプレイ",
+-      "replay_best": "ベストプレイを再生",
+-      "replay_last": "最後のプレイを再生",
++      "no_replay": "リプレイなし",
++      "replay_best": "ベストリプレイを再生",
++      "replay_last": "前回のリプレイを再生",
+       "delete_replay": "ベストリプレイを削除"
+     },
+     "challenges_menu": {
+-      "empty_mod_name": "モッド名なし",
+-      "empty_mod_description": "描写なし"
++      "empty_mod_name": "名前のないMod",
++      "empty_mod_description": "説明なし"
+     },
+     "options_menu": {
+       "graphics": "グラフィック",
+@@ -73,7 +73,7 @@
+           "fullscreen": "フルスクリーン"
+         },
+         "lighting_effects": "ライティング効果：",
+-        "weapon_light_cone": "兵器のライトコーン：",
++        "weapon_light_cone": "武器のライト：",
+         "screen_shake": {
+           "entry": "画面の揺れ：",
+           "full": "1x",
+@@ -83,7 +83,7 @@
+         "motion_interpolation": "モーション補間：",
+         "subpixel_scrolling": "サブピクセルスクロール：",
+         "original_textures": "オリジナルテクスチャ：",
+-        "seasonal_textures": "季節ものテクスチャ：",
++        "seasonal_textures": "季節限定テクスチャ：",
+         "renderer": "レンダラ：",
+         "vsync_mode": {
+           "entry": "V-Sync:",
+@@ -91,9 +91,9 @@
+           "uncapped_desc": "V-Sync Off.",
+           "vsync": "Enabled",
+           "vsync_desc": "V-Sync On.",
+-          "vrr_1x": "G-/FreeSync — Match Tickrate",
++          "vrr_1x": "G-/FreeSync - Match Tickrate",
+           "vrr_1x_desc": "Best-effort 1 refresh per game tick.",
+-          "vrr_auto": "G-/FreeSync — Auto Multiplier",
++          "vrr_auto": "G-/FreeSync - Auto Multiplier",
+           "vrr_auto_desc": "Picks the best refresh-per-tick multiplier."
+         },
+         "aspect_ratio": {
+@@ -105,70 +105,72 @@
+         "scaling_mode": {
+           "entry": "拡大方法:",
+           "integer": "整数倍",
+-          "scaled": "スケール"
++          "scaled": "拡大縮小"
+         },
+         "inset_mode": {
+           "entry": "切り欠き:",
+           "fill_screen": "全画面",
+-          "fit_safe_area": "安全領域"
++          "fit_safe_area": "切り欠きを避ける"
+         }
+       },
+       "sound": "サウンド",
+       "sound_menu": {
+-        "music_volume": "BGM音量",
+-        "effects_volume": "サウンド音量",
++        "music_volume": "BGMの音量",
++        "effects_volume": "効果音の音量",
+         "bgm_interpolation": {
+-          "entry": "BGM内挿：",
++          "entry": "BGMの補間：",
+           "linear": "線形補間",
+-          "linear_desc": "速い、フリーウェア版に近い（Vista+）",
+-          "cosine": "余弦",
+-          "cosine_desc": "余弦補間",
+-          "cubic": "立方体",
+-          "cubic_desc": "立方体補間",
++          "linear_desc": "高速、フリーウェア版に近い（Vista以降）",
++          "cosine": "コサイン補間",
++          "cosine_desc": "コサイン補間",
++          "cubic": "三次補間",
++          "cubic_desc": "三次補間",
+           "linear_lp": "線形補間+LP",
+-          "linear_lp_desc": "最も遅い、フリーウェア版に近い（XP）",
+-          "nearest": "最近傍",
+-          "nearest_desc": "最速、最低品質"
++          "linear_lp_desc": "最も低速、フリーウェア版に近い（XP）",
++          "nearest": "最近傍補間",
++          "nearest_desc": "最も高速、最低音質"
+         },
+         "soundtrack": "サウンドトラック： {soundtrack}"
+       },
+-      "controls": "ボタン変更",
++      "controls": "操作設定",
+       "controls_menu": {
+-        "display_touch_controls": "タッチコントロールを表示する: "
++        "display_touch_controls": "タッチ操作を表示："
+       },
+       "language": "言語",
+       "language_menu": {
+         "warnings": {
+-          "different_type": "{icon} データファイルの形式が異なるため、他のロケールと互換性のないセーブデータが生成される可能性があります",
+-          "no_data": "{icon} この翻訳には対応するデータがありません（メニュー項目のみ翻訳されています）"
++          "different_type": "{icon} データの形式が異なります（他の言語と互換性のないセーブデータになる場合があります）",
++          "no_data": "{icon} この言語のデータがありません（メニューのみ翻訳されます）"
+         }
+       },
+       "behavior": "動作",
+       "behavior_menu": {
+         "game_timing": {
+-          "entry": "ゲームのタイミング：",
++          "entry": "ゲーム速度：",
+           "50tps": "50tps (freeware)",
+           "60tps": "60tps (CS+)"
+         },
+-        "pause_on_focus_loss": "フォーカスが外れた時のポーズ：",
++        "pause_on_focus_loss": "非アクティブ時に一時停止：",
+         "cutscene_skip_method": {
+-          "entry": "カットシーンをスキップ",
+-          "hold": "を押し続け",
+-          "fastforward": "はやおくり"
++          "entry": "カットシーンのスキップ：",
++          "hold": "長押しでスキップ",
++          "fastforward": "早送り",
++          "auto": "自動"
+         },
+         "discord_rpc": "Discord Rich Presence:",
+-        "allow_strafe": "ストレイフを許可する："
++        "allow_strafe": "ストレイフを許可：",
++        "hud_shock_off": "HUDの点滅を無効にする："
+       },
+       "links": "リンク",
+       "advanced": "詳細設定",
+       "advanced_menu": {
+-        "open_user_data": "ユーザープロファイルを開く",
+-        "open_game_data": "ゲームファイルを開く",
+-        "make_portable": "ポータブルユーザーディレクトリを作成する"
++        "open_user_data": "ユーザーデータのフォルダを開く",
++        "open_game_data": "ゲームデータのフォルダを開く",
++        "make_portable": "ポータブル用のユーザーフォルダを作成"
+       },
+       "portable_menu": {
+-        "explanation": "ローカルのユーザーデータディレクトリが作成され、設定とセーブファイルがそこにコピーされます。",
+-        "restart_question": "新しい場所を使うには、ゲームを再起動しますか？",
++        "explanation": "ローカルにユーザーデータのフォルダを作成し、設定とセーブデータをコピーします。",
++        "restart_question": "新しい保存場所を使うため、ゲームを再読み込みしますか？",
+         "restart": "保存してタイトルに戻る",
+         "cancel": "キャンセル"
+       }
+@@ -176,39 +178,39 @@
+     "controls_menu": {
+       "select_player": {
+         "entry": "プレイヤーを選択：",
+-        "player_1": "プレーヤー 1",
+-        "player_2": "プレーヤー 2"
++        "player_1": "プレイヤー1",
++        "player_2": "プレイヤー2"
+       },
+       "controller": {
+-        "entry": "コントローラ",
++        "entry": "コントローラー",
+         "keyboard": "キーボード",
+-        "touch_controls_or_keyboard": "タタッチコントロール/キーボードッチ操作／キーボード"
++        "touch_controls_or_keyboard": "タッチ操作／キーボード"
+       },
+-      "rebind": "再バインド",
++      "rebind": "ボタン割り当て",
+       "rebind_menu": {
+-        "up": "うえ",
+-        "down": "した",
+-        "left": "ひだり",
+-        "right": "みぎ",
++        "up": "上",
++        "down": "下",
++        "left": "左",
++        "right": "右",
+         "jump": "ジャンプ",
+         "shoot": "ショット",
+         "prev_weapon": "前の武器",
+         "next_weapon": "次の武器",
+-        "inventory": "在庫",
+-        "map": "マップシステム",
++        "inventory": "持ち物",
++        "map": "マップ",
+         "skip": "スキップ",
+         "strafe": "ストレイフ",
+-        "menu_ok": "メニュー選択／OK",
+-        "menu_back": "メニュー残す／キャンセル"
++        "menu_ok": "メニュー決定",
++        "menu_back": "メニュー戻る／キャンセル"
+       },
+       "rebind_confirm_menu": {
+-        "title": "新しい「ジャンプ」ボタンを押す",
+-        "cancel": "(Escキーを押してキャンセル)",
+-        "cancel_touch": "(Escキーを押すか画面をタッチしてキャンセル)"
++        "title": "「{control}」に割り当てるボタンを押してください",
++        "cancel": "(Escキーでキャンセル)",
++        "cancel_touch": "(Escキーか画面タッチでキャンセル)"
+       },
+-      "rumble": "ランブル",
+-      "reset_confirm": "リセット",
+-      "reset_confirm_menu_title": "ボタンをリセットしますか？"
++      "rumble": "振動：",
++      "reset_confirm": "初期設定に戻す",
++      "reset_confirm_menu_title": "操作設定を初期設定に戻しますか？"
+     }
+   },
+   "soundtrack": {
+@@ -219,6 +221,6 @@
+     "ridiculon": "リディキュロン"
+   },
+   "game": {
+-    "cutscene_skip": "{key} を押し続け、カットシーンをスキップ"
++    "cutscene_skip": "{key}長押しでカットシーンをスキップ"
+   }
+ }
 diff --git a/src/data/builtin_fs.rs b/src/data/builtin_fs.rs
 index bdf4fd9..9643825 100644
 --- a/src/data/builtin_fs.rs
