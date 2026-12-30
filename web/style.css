@@ -105,6 +105,7 @@ body {
     color: #eee;
     font: 13px system-ui, sans-serif;
     white-space: nowrap;
+    text-box: trim-both cap alphabetic; /* 日本語フォントの余白で文字が下に寄らないようにする */
 
     /* 斜めは入力だけ受け付ける */
     &:empty {
