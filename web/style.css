@@ -82,6 +82,12 @@ body {
     display: flex;
     gap: 6px;
     justify-content: center;
+
+    button {
+      flex: 1; /* 同じ幅にする */
+      max-width: 64px;
+      padding: 0;
+    }
   }
 
   .dpad {
