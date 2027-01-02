@@ -1,19 +1,13 @@
-/** 押されているボタンのキー入力を、targetに送る。ボタンのキーはdata-keysに空白区切りで書く。 */
-export function connectController(controller, target) {
+/** 押されているボタンのキーを、sendKeysに渡す。ボタンのキーはdata-keysに空白区切りで書く。 */
+export function connectController(controller, sendKeys) {
   const pointers = new Map(); // pointerId → 押しているボタン
-  let pressed = new Set();
-
-  const send = (type, code) =>
-    target.dispatchEvent(new KeyboardEvent(type, { code, bubbles: true }));
 
   function update() {
     const buttons = new Set(pointers.values());
-    const next = new Set(
+    sendKeys(
+      "controller",
       [...buttons].flatMap((button) => button?.dataset.keys.split(" ") ?? []),
     );
-    for (const code of pressed) if (!next.has(code)) send("keyup", code);
-    for (const code of next) if (!pressed.has(code)) send("keydown", code);
-    pressed = next;
     for (const button of controller.querySelectorAll("[data-keys]"))
       button.classList.toggle("pressed", buttons.has(button));
   }

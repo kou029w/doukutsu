@@ -2,6 +2,8 @@ import "./style.css";
 import { connectController } from "./lib/controller.js";
 import { initEngine, startEngine } from "./lib/engine.js";
 import { loadGameData } from "./lib/game-data.js";
+import { connectGamepad } from "./lib/gamepad.js";
+import { createKeySender } from "./lib/keys.js";
 import { japanese } from "./i18n.js";
 
 const status = document.getElementById("status");
@@ -9,7 +11,9 @@ const status = document.getElementById("status");
 try {
   const [files] = await Promise.all([loadGameData(), initEngine()]);
   const canvas = startEngine(files);
-  connectController(document.getElementById("controller"), canvas);
+  const sendKeys = createKeySender(canvas);
+  connectController(document.getElementById("controller"), sendKeys);
+  connectGamepad(sendKeys);
   status.textContent = "";
 } catch (error) {
   console.error(error);
